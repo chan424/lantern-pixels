@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Pixels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Lantern Pixels</h1>
+    <p>Draw pixel art. Everything stays in this browser.</p>
+  </header>
+  <main>
+    <section class="controls">
+      <div class="tool-group">
+        <label>Size</label>
+        <select id="gridSize">
+          <option value="8">8 × 8</option>
+          <option value="16" selected>16 × 16</option>
+          <option value="24">24 × 24</option>
+          <option value="32">32 × 32</option>
+        </select>
+      </div>
+      <div class="tool-group">
+        <label>Tool</label>
+        <div class="buttons">
+          <button id="pencil" class="active" title="Pencil">Pencil</button>
+          <button id="eraser" title="Eraser">Eraser</button>
+          <button id="fill" title="Fill">Fill</button>
+          <button id="picker" title="Pick color">Pick</button>
+        </div>
+      </div>
+      <div class="tool-group">
+        <label>Color</label>
+        <div id="palette"></div>
+        <input type="color" id="customColor" value="#2c3e50">
+      </div>
+      <div class="tool-group">
+        <label>Actions</label>
+        <div class="buttons">
+          <button id="undo">Undo</button>
+          <button id="clear">Clear</button>
+          <button id="export">Export PNG</button>
+        </div>
+      </div>
+      <div class="tool-group">
+        <label>Save / Load</label>
+        <input type="text" id="saveName" placeholder="Drawing name" maxlength="40">
+        <button id="save">Save</button>
+        <select id="loadList"><option value="">Load a drawing…</option></select>
+        <button id="delete">Delete selected</button>
+      </div>
+    </section>
+    <section class="canvas-wrap">
+      <canvas id="pixelCanvas" width="512" height="512"></canvas>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
